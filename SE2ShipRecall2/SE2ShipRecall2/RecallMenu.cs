@@ -68,7 +68,11 @@ internal static class RecallMenu
 		{
 			_timer = new Timer((object? _) =>
 			{
-				Dispatcher.UIThread.Post(Refresh);
+				// Dispatcher.UIThread binds on first touch; before the game sets up Avalonia that steals the UI thread and the menu stays black.
+				if (Application.Current != null)
+				{
+					Dispatcher.UIThread.Post(Refresh);
+				}
 			}, null, 500, 100);
 		}
 	}
